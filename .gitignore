@@ -47,3 +47,7 @@ compile_commands.json
 /simulator/results/
 /simulator/build/
 log/testing/
+
+# Large Hadamard matrices
+**/Hadamard_2048.hpp
+**/Hadamard_4096.hpp
