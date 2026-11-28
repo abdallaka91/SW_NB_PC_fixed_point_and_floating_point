@@ -30,6 +30,12 @@ specializations. `-nbits` selects one specialization when the decoder is
 created; there is no width branch in the decoding loop. SPC pruning is
 disabled for all decoders.
 
+> **Important for N=1024:** empirical worst-case tests show that 10-bit
+> quantization is not always sufficient. Using 11 bits recovers the reference
+> performance in those observed cases and is the recommended golden minimum
+> for N=1024. This is an empirical engineering recommendation, not a proof for
+> every code construction.
+
 Integer probability clipping is configured once in
 `src/definitions/custom_types.hpp`:
 
@@ -68,6 +74,26 @@ Floating-point example:
 
 `-snr-min` must be less than or equal to `-snr-max`. Simulation stops at the
 requested number of frame errors or the configured frame limit (`-cw`).
+
+## Reliability-order SNR
+
+By default, every simulated SNR uses the reliability order associated with
+that same SNR. To generate noise at one SNR while constructing the code with a
+different reliability order, pass `-reliability-snr`:
+
+```bash
+# Simulate the channel at -10 dB, but use the reliability order nearest -5 dB.
+./build/Sim2 \
+  -snr-min -10 -snr-max -10 -snr-step 0.1 \
+  -reliability-snr -5 \
+  -q 64 -N 1024 -K 512 \
+  -dec specialized_pruning_integer -nbits 11 \
+  -errors 100 -cores 1 -llr_sigma 4
+```
+
+The closest SNR entry available in the reliability file is selected. If the
+option is omitted, the simulator retains the original automatic behavior.
+The older `-target`/`-t` spelling remains available as an alias.
 
 ## Shortening
 

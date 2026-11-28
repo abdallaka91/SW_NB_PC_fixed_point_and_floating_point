@@ -398,7 +398,9 @@ int main(int argc, char *argv[])
 			EbN0_step = stod(std::string(argv[i + 1]));
 			i += 1;
 		}
-		else if (std::string(argv[i]) == "-target" || std::string(argv[i]) == "-t")
+		else if (std::string(argv[i]) == "-reliability-snr" ||
+				 std::string(argv[i]) == "--reliability-snr" ||
+				 std::string(argv[i]) == "-target" || std::string(argv[i]) == "-t")
 		{
 			forced_EbN0 = stod(std::string(argv[i + 1]));
 			forced_mode = true;
@@ -579,7 +581,7 @@ int main(int argc, char *argv[])
 	std::cout << "#(DD) Short count  : " << (N - shortened_N) << std::endl;
 	std::cout << "#(DD) GF(q)        : " << q << std::endl;
 	if (forced_mode == true)
-		std::cout << "#(DD) Targeted SNR : " << forced_EbN0 << " dB" << std::endl;
+		std::cout << "#(DD) Reliability SNR: " << forced_EbN0 << " dB" << std::endl;
 	std::cout << "#(DD) dec_type     : " << dec_type << std::endl;
 	if (nbits > 0)
 		std::cout << "#(DD) Integer bits : " << nbits << std::endl;
@@ -643,6 +645,8 @@ int main(int argc, char *argv[])
 
 		table_GF table;
 
+		// By default the reliability order follows the simulated channel SNR.
+		// -reliability-snr decouples code construction from noise generation.
 		const float sSNR = (forced_mode == true) ? forced_EbN0 : cSNR;
 		if (debug >= 2)
 		{

@@ -10,6 +10,10 @@
 
 namespace I_type
 {
+	// IMPORTANT: For N=1024, some tested worst-case configurations lose decoding
+	// performance at 10 bits. Empirically, 11 bits recovers the reference
+	// performance in those cases and is the recommended "golden" minimum for
+	// N=1024. Ten bits may still be sufficient for less demanding configurations.
 	//constexpr int NBITS = 12;
 	constexpr int   NBITS      = 10;
 	constexpr float NBITS_FACT = 8192.f;

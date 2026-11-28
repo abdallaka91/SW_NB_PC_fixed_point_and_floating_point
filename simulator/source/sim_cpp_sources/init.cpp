@@ -28,6 +28,7 @@
 #include <fstream>
 #include <iomanip>
 #include <iostream>
+#include <limits>
 #include <sstream>
 
 void PoAwN::init::LoadCode(PoAwN::structures::base_code_t &code, float SNR,
@@ -104,7 +105,7 @@ void PoAwN::init::LoadCode(PoAwN::structures::base_code_t &code, float SNR,
   // ------------------------------------------------------
   // Find nearest SNR to the requested SNR
   // ------------------------------------------------------
-  float best_dist = 2;
+  float best_dist = std::numeric_limits<float>::infinity();
   int best_idx = -1;
 
   for (int i = 0; i < (int)entries.size(); i++)
