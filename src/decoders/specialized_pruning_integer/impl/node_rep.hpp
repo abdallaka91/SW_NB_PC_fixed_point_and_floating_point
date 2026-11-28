@@ -4,6 +4,7 @@
 //
 //
 //
+#include "definitions/custom_types.hpp"
 #include "features/archi.hpp"
 #include "utilities/utility_functions.hpp"
 //
@@ -12,17 +13,6 @@
 //
 //
 
-template <int gf_size>
-void proba_zero_removal(int32_t *s1)
-{
-	for (int i = 0; i < (int) gf_size; i++)
-	{
-		if (s1[i] <= 0)
-		{
-			s1[i] = 1;
-		}
-	}
-}
 template <int gf_size, int nbits>
 void middle_node_pruned_rep_after_f(
 	symbols_i32<gf_size> *__restrict inputs, // Inputs are the symbols from the channel (from the right)
@@ -37,7 +27,7 @@ void middle_node_pruned_rep_after_f(
 	{
 		I32_FWHT<gf_size>(inputs[i].value);
 		LZC_normalize<gf_size, nbits, BlockType::FP>(inputs[i].value);
-		proba_zero_removal<gf_size>(inputs[i].value);
+		clip_integer_probabilities<gf_size>(inputs[i].value);
 #if FWHT_COUNTER_ENABLE
 		fwht_call_counter += 1;
 #endif
@@ -53,7 +43,7 @@ void middle_node_pruned_rep_after_f(
 			temp[j] *= inputs[i].value[j];
 		LZC_normalize<gf_size, nbits, BlockType::P>(temp);
 		if (i + 1 < size)
-			proba_zero_removal<gf_size>(temp);
+			clip_integer_probabilities<gf_size>(temp);
 	}
 
 	const int value = f_argmax<gf_size>(temp);
@@ -88,7 +78,7 @@ void middle_node_pruned_rep_after_g(
 			temp[j] *= inputs[i].value[j];
 		LZC_normalize<gf_size, nbits, BlockType::P>(temp);
 		if (i + 1 < size)
-			proba_zero_removal<gf_size>(temp);
+			clip_integer_probabilities<gf_size>(temp);
 	}
 
 	const int value = f_argmax<gf_size>(temp);

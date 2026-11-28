@@ -14,6 +14,27 @@ namespace I_type
 	constexpr int   NBITS      = 10;
 	constexpr float NBITS_FACT = 8192.f;
 
+	enum class ProbabilityClipping
+	{
+		Disabled,
+		ReplaceNonPositive
+	};
+
+	constexpr ProbabilityClipping PROBABILITY_CLIPPING = ProbabilityClipping::ReplaceNonPositive;
+	constexpr int32_t PROBABILITY_CLIP_VALUE = 1;
+}
+
+template <int gf_size>
+inline void clip_integer_probabilities(int32_t *values)
+{
+	if constexpr (I_type::PROBABILITY_CLIPPING == I_type::ProbabilityClipping::ReplaceNonPositive)
+	{
+		for (int i = 0; i < gf_size; ++i)
+		{
+			if (values[i] <= 0)
+				values[i] = I_type::PROBABILITY_CLIP_VALUE;
+		}
+	}
 }
 
 // For generic NB polar decoders

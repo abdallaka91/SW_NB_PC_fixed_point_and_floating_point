@@ -30,6 +30,18 @@ specializations. `-nbits` selects one specialization when the decoder is
 created; there is no width branch in the decoding loop. SPC pruning is
 disabled for all decoders.
 
+Integer probability clipping is configured once in
+`src/definitions/custom_types.hpp`:
+
+```cpp
+constexpr ProbabilityClipping PROBABILITY_CLIPPING = ProbabilityClipping::ReplaceNonPositive;
+constexpr int32_t PROBABILITY_CLIP_VALUE = 1;
+```
+
+Set `PROBABILITY_CLIP_VALUE` to `0` to replace nonpositive values with zero,
+or set `PROBABILITY_CLIPPING` to `ProbabilityClipping::Disabled` to preserve
+nonpositive values. The disabled path is removed at compile time.
+
 ## Run
 
 Example using the specialized fixed-point decoder at 10 bits:

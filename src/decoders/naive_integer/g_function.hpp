@@ -1,5 +1,6 @@
 #pragma once
 
+#include "definitions/custom_types.hpp"
 #include "features/archi.hpp"
 
 template <int gf_size, int nbits>
@@ -13,10 +14,7 @@ void g_function(
 	{
 		I32_FWHT<gf_size>(src_a->value);
 		LZC_normalize<gf_size, nbits, BlockType::FP>(src_a->value);
-		for (int i = 0; i < (int) gf_size; i++)
-
-			if (src_a->value[i] <= 0)
-				src_a->value[i] = 1;
+		clip_integer_probabilities<gf_size>(src_a->value);
 
 		src_a->is_freq = false;
 	}
@@ -26,10 +24,7 @@ void g_function(
 
 		I32_FWHT<gf_size>(src_b->value);
 		LZC_normalize<gf_size, nbits, BlockType::P>(src_b->value);
-		for (int i = 0; i < (int) gf_size; i++)
-
-			if (src_b->value[i] <= 0)
-				src_b->value[i] = 1;
+		clip_integer_probabilities<gf_size>(src_b->value);
 		src_b->is_freq = false;
 	}
 
@@ -39,9 +34,7 @@ void g_function(
 		dst->value[idx] = (src_a->value[i]) * (src_b->value[idx]);
 	}
 	LZC_normalize<gf_size, nbits, BlockType::P>(dst->value);
-	for (int i = 0; i < (int) gf_size; i++)
-		if (dst->value[i] <= 0)
-			dst->value[i] = 1;
+	clip_integer_probabilities<gf_size>(dst->value);
 
 	dst->is_freq = false;
 }
